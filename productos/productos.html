@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construmar - Categoría</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="categoria.css">
+    <link rel="stylesheet" href="../styles.css"> 
+</head>
+<body>
+
+    <!-- Header -->
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Construmar</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar productos...">
+                <button id="searchBtn"><i class="bi bi-search"></i></button>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../index.html#productos">Productos</a></li>
+                    <li><a href="../index.html#nosotros">Nosotros</a></li>
+                    <li><a href="../index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="cart-icon">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-count">0</span>
+            </div>
+            
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Breadcrumb -->
+    
+    <div class="color-container">
+        <div class="breadcrumb container">
+            <a href="../index.html">Inicio</a> > <span id="breadcrumb-category">Categoría</span>
+        </div>
+    </div>
+    
+    <!-- Título de categoría -->
+    
+    <div class="color-container">
+        <section class="category-title container">
+            <h2 id="category-name">Nombre de Categoría</h2>
+            <p id="category-description">Descripción de la categoría</p>
+        </section>
+    </div>
+    
+    <!-- Grid de productos -->
+    
+    <div class="color-container">
+        <div class="products-grid-container">
+            <div class="products-grid" id="products-container">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>Sede</h3>
+                <p>Av. de la Construcción 1250<br>Ciudad de México</p>
+                <p><strong>Horario de atención:</strong><br>Lunes a Viernes 8:00–18:00<br>Sábados 8:00–13:00</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contacto</h3>
+                <p><i class="bi bi-telephone-fill"></i> (55) 1234 5678<br>
+                    <i class="bi bi-envelope-fill"></i> contacto@construmar.com
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer-social">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+        </div>
+        
+        <div class="footer-copy">
+            <p>&copy; 2025 Construmar.</p>
+        </div>
+    </footer>
+    
+    <div class="cart-overlay"></div>
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                
+                if (searchTerm) {
+                    window.location.href = `productos.html?busqueda=${encodeURIComponent(searchTerm)}`;
+                }
+            }
+            
+            if (searchBtn) {
+                searchBtn.addEventListener('click', performSearch);
+            }
+            
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                const searchParam = urlParams.get('busqueda');
+                if (searchParam) {
+                    searchInput.value = decodeURIComponent(searchParam);
+                }
+            }
+        });
+    </script>
+    
+    <script src="productos.js"></script>
+    <script src="categoria.js"></script>
+    <script src="../cart.js"></script> 
+</body>
+</html>
